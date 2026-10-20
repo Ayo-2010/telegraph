@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Copperwire and Co. — a working Morse telegraph desk with paper tape, station log and incoming wire practice.">
+  <title>Copperwire &amp; Co. — Telegraph Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,800;1,6..96,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="desk">
+    <header class="masthead">
+      <div class="masthead-main">
+        <p class="eyebrow">Central Telegraph Office · Wire Room</p>
+        <h1>Copperwire <span>&amp;</span> Co.</h1>
+        <p class="tagline">Telegraphic communications by land and sea</p>
+      </div>
+      <div class="masthead-side">
+        <div class="clock-block">
+          <span class="eyebrow">Station time</span>
+          <time id="stationClock">--:--:--</time>
+        </div>
+        <div class="station-plate">
+          <span>STN</span>
+          <strong>Q·14</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="column-main">
+        <article class="panel compose-panel" aria-labelledby="composeTitle">
+          <span class="corner-screw corner-a" aria-hidden="true"></span>
+          <span class="corner-screw corner-b" aria-hidden="true"></span>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Form 27-B · Original message</p>
+              <h2 id="composeTitle">Set your message</h2>
+            </div>
+            <span class="stamp">By wire</span>
+          </div>
+
+          <form id="composeForm" novalidate>
+            <div class="routing-row">
+              <div class="routing-field">
+                <span class="field-label">From</span>
+                <span class="routing-value">Q·14 Night Desk</span>
+              </div>
+              <div class="routing-field">
+                <span class="field-label">To</span>
+                <span class="routing-value">G.P.O. London</span>
+              </div>
+              <div class="routing-field routing-time">
+                <span class="field-label">Rate</span>
+                <span class="routing-value" id="rateReadout">18 wpm</span>
+              </div>
+            </div>
+
+            <label class="message-label" for="messageInput">Message copy</label>
+            <textarea id="messageInput" name="message" rows="5" maxlength="280" spellcheck="false" autocomplete="off" placeholder="MEET ME AT THE NORTH QUAY BEFORE THE TIDE TURNS"></textarea>
+            <div class="compose-meta">
+              <span id="charCount">0 characters</span>
+              <span id="durationEstimate">≈ 0:00 on the wire</span>
+            </div>
+            <p class="field-note">Letters, figures and common punctuation are accepted. Unsupported marks are sent as spaces.</p>
+
+            <div class="compose-actions">
+              <button type="submit" id="sendBtn" class="btn btn-primary">
+                <span class="btn-mark" aria-hidden="true">◉</span> Send by wire
+              </button>
+              <button type="button" id="stopBtn" class="btn btn-stop" disabled>Stop tape</button>
+              <button type="button" id="clearMsgBtn" class="btn btn-quiet">Clear copy</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel tape-panel" aria-labelledby="tapeTitle">
+          <div class="panel-heading tape-heading">
+            <div>
+              <p class="eyebrow">Register 04 · Received copy</p>
+              <h2 id="tapeTitle">Paper tape</h2>
+            </div>
+            <p class="tape-status" id="tapeStatus" aria-live="polite">No traffic</p>
+          </div>
+          <div class="tape-machine">
+            <span class="roller roller-left" aria-hidden="true"></span>
+            <div class="tape-window" id="tapeWindow">
+              <div class="tape-track" id="tapeTrack">
+                <p class="tape-idle">THE TAPE IS BLANK · AWAITING TRANSMISSION</p>
+              </div>
+            </div>
+            <span class="roller roller-right" aria-hidden="true"></span>
+            <span class="tape-guide" aria-hidden="true"></span>
+          </div>
+          <div class="tape-footer">
+            <span>Line feed · 1 unit = 1 dot</span>
+            <span id="tapeProgress">0 / 0</span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="column-side">
+        <article class="panel key-panel" aria-labelledby="keyTitle">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Instrument 01</p>
+              <h2 id="keyTitle">The key</h2>
+            </div>
+            <span class="line-lamp" id="lineLamp" aria-hidden="true"></span>
+          </div>
+
+          <div class="key-stage">
+            <button type="button" id="keyBtn" class="telegraph-key" aria-pressed="false" aria-label="Manual telegraph key. Hold to sound the line.">
+              <span class="key-frame" aria-hidden="true"></span>
+              <span class="key-lever" aria-hidden="true">
+                <span class="key-arm"></span>
+                <span class="key-knob"></span>
+              </span>
+              <span class="key-contact" aria-hidden="true"></span>
+            </button>
+            <p class="key-instruction">Press and hold the knob to key the line. Short press for a dot, long press for a dash.</p>
+            <div class="key-marks" id="keyMarks" aria-label="Marks keyed by hand"></div>
+          </div>
+
+          <div class="settings">
+            <div class="setting-row">
+              <label for="wpmRange">Speed</label>
+              <output id="wpmValue" for="wpmRange">18 <small>wpm</small></output>
+            </div>
+            <input type="range" id="wpmRange" min="5" max="30" step="1" value="18">
+            <div class="range-scale" aria-hidden="true"><span>5</span><span>15</span><span>25</span><span>30</span></div>
+            <button type="button" id="audioToggle" class="sound-toggle" aria-pressed="true">
+              <span class="sound-icon" aria-hidden="true">♪</span>
+              <span id="audioLabel">Sounder on</span>
+            </button>
+          </div>
+          <p class="line-status" id="lineStatus" aria-live="polite">Line open. Ready to transmit.</p>
+        </article>
+
+        <article class="panel receive-panel" aria-labelledby="receiveTitle">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Wire tray · Incoming</p>
+              <h2 id="receiveTitle">A coded dispatch</h2>
+            </div>
+            <span class="clip" aria-hidden="true"></span>
+          </div>
+          <p class="receive-intro">Take a wire from the line, read the tape, and set down what it says.</p>
+          <button type="button" id="receiveBtn" class="btn btn-secondary">Take incoming wire</button>
+
+          <div class="receive-paper" id="receivePaper" hidden>
+            <div class="receive-meta">
+              <span>Incoming · <time id="receiveTime">--:--</time></span>
+              <span>Hand copy</span>
+            </div>
+            <div class="receive-code" id="receiveCode" aria-label="Incoming Morse code"></div>
+            <label class="receive-label" for="receiveAnswer">Set down the reading</label>
+            <input type="text" id="receiveAnswer" class="receive-input" autocomplete="off" spellcheck="false" placeholder="TYPE THE MESSAGE IN PLAIN LETTERS">
+            <div class="receive-actions">
+              <button type="button" id="checkReceiveBtn" class="btn btn-small btn-primary">Compare copy</button>
+              <button type="button" id="listenReceiveBtn" class="btn btn-small btn-quiet">Hear it</button>
+              <button type="button" id="revealReceiveBtn" class="btn btn-small btn-quiet">Show answer</button>
+            </div>
+            <p class="receive-feedback" id="receiveFeedback" aria-live="polite"></p>
+            <span class="stamp stamp-receive" id="receiveStamp" hidden>Decoded</span>
+          </div>
+          <p class="receive-empty" id="receiveEmpty">The tray is empty. The line is quiet.</p>
+        </article>
+      </aside>
+    </main>
+
+    <section class="lower-deck">
+      <article class="panel log-panel" aria-labelledby="logTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Register 09 · Station record</p>
+            <h2 id="logTitle">Station log</h2>
+          </div>
+          <div class="log-tools">
+            <span class="log-count" id="logCount">0 entries</span>
+            <button type="button" id="clearLogBtn" class="btn btn-quiet btn-small" disabled>Clear log</button>
+          </div>
+        </div>
+        <ol class="log-list" id="logList"></ol>
+        <p class="log-empty" id="logEmpty">No messages entered. Completed transmissions are recorded here.</p>
+      </article>
+
+      <article class="panel chart-panel" aria-labelledby="chartTitle">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Operator's card · Keep at hand</p>
+            <h2 id="chartTitle">Morse reference</h2>
+          </div>
+          <span class="chart-badge">A–Z · 0–9</span>
+        </div>
+        <p class="chart-intro">Tap any character to hear its signal. Spacing is counted in dots: one between marks, three between letters, seven between words.</p>
+        <div class="morse-chart" id="morseChart"></div>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Copperwire &amp; Co. · Wire Room Q·14</span>
+      <span class="footer-rule" aria-hidden="true"></span>
+      <span>No signal without a hand on the key.</span>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
