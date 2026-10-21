@@ -1567,3 +1567,21 @@ input[type="range"]:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body * { visibility: hidden; }
+  .tape-display, .tape-display * { visibility: visible; }
+  .tape-display {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20mm;
+    background: white;
+    box-shadow: none;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .tape-controls { display: none; }
+  .desk { border: none; box-shadow: none; }
+}
