@@ -2,6 +2,14 @@
 
 A working Morse telegraph desk set in a fictional night wire room. Compose a dispatch, hear it go out over the sounder, and watch it print onto a moving strip of paper tape.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Features
 
 - Text-to-Morse conversion with live character count and estimated transmission time
